@@ -6,30 +6,86 @@
 
 body {
 	overflow-x: clip;
+	/*margin: 0 20em 0 20em ;*/
 	margin: 0 20em 0 20em ;
+	font-size: 20px;
+	font-weight: 300;
+}
+
+/* Setting to inline block so it grows the parent */
+a {
+	display: inline-block;
 }
 
 /**********
  * Global
  **********/
 .title {
-	font-weight: bold;
-	font-size: 1.2em;
-	padding: 3px 0 3px 0;
+	font-weight: 700;
+	font-size: 1.5em;
+}
+body>.title {
+	margin: 100px 0 0 0;
+	padding: 0 0 20px 0;
 }
 
 
+
+/************
+ * Protfolio
+ ************/
+.portfolio {
+	margin: 20px 0 20px 0;
+}
+.portfolio .title {
+	font-size: 1.5em;
+	padding: 20px 0 20px 0;
+}
+.portfolio a {
+	padding: 20px 0 20px 0;
+	text-decoration: none;
+	color: black;
+	border: dashed 2px;
+	background-color: white;
+	transition: all 0.2s ease;
+	padding: 20px;
+}
+.portfolio a:hover {
+	border: solid 2px;
+	background-color: orange;
+}
 
 /**********
  * Top Bar
  **********/
 .top-bar {
 	width: 100%;
-	padding: 1em 0 1em 0;
+	margin: 20px 0 0 0;
+	
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+
+	/*
+	border: dashed;
+	border-width: 0px 0 2px 0;
+	padding: 0 0 20px 0;
+	*/
 }
-.top-bar .name {
-	font-size: 1.2em;
+.top-bar .left .name {
 	font-weight: bold;
+}
+.top-bar .right a {
+	margin: 0 0px 0 6px;
+	text-decoration: none;
+	color: black;
+}
+.top-bar .right i {
+	transition: all 0.2s ease;
+}
+.top-bar .right i:hover {
+	transform: scale(1.5);
 }
 
 
@@ -44,45 +100,65 @@ body {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	align-items: center;
 }
-.hero img {
-	border: solid 0px;
+.hero .profile {
+	margin: 100px 0 20px 0;
+	display: flex;
+	flex-direction: row;
+	gap: 50px;
+}
+.hero .profile .right {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.hero .profile img {
+
+	/*border: solid 2px;
+	padding: 12px;*/
 	width: 200px;
 	height: 200px;
-	border-radius: 100%;
+}
+.hero .body {
+
 }
 
 
 /***********
  * Projects
  ***********/
-body>.title {
-	padding: 0 0 40px 0;
-	font-size: 3em;
-}
 .projects {
 	width: 100%;
 	display: flex;
 	flex-direction: row;
-	align-items: center;
 	flex-wrap: wrap;
 	gap: 40px;
 }
 .projects .box {
-	disply: flex;
-	flex-direction: columns;
-	justify-content: center;
+	text-decoration: none;
+	color: black;
+	transition: all 0.5s ease; 
 
-	border: solid 2px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;	/* Match pading in parent div */
+
+	border: dashed 2px;
 	border-radius: 0px;
 	padding: 20px;
 
 	/* 50% - (padding * 2) - gap - border_width */
-	width: calc(50% - 20px - 40px - 4px);
-	min-height: 260px;
+	width: calc(50% - 20px - 40px - 8px);
+	min-height: 360px;
 }
-
+.projects .box:hover {
+	border: solid 2px;
+}
+.projects .box .top {
+}
+.projects .box .top img {
+	width: 100%;
+}
 .projects .box .bottom .boxed-list {
 	display: flex;
 	flex-direction: row;
@@ -90,10 +166,11 @@ body>.title {
 	flex-wrap: wrap;
 	gap: 10px;
 }
-
-
+.projects .box .bottom>.title {
+	padding: 0 0 5px 0;
+}
 .projects .box .bottom .boxed-list p {
-	padding: 4px;
+	padding: 4px 6px;
 	border: solid 2px;
 	border-radius: 0px;
 }
@@ -102,5 +179,23 @@ body>.title {
  * Nav bar
  **********/
 .nav-bar {
-	margin: 100px;
+	margin: 100px 0 20px 0;
+	padding: 20px 0 20px 0;
+	border: dashed;
+	border-width: 2px 0 0 0;
+}
+.nav-bar .loni {
+	text-decoration: none;
+	color: blue;
+	transition: all 0.2s ease;
+
+	border: dashed;
+	border-width: 0 0 2px 0;
+
+	padding: 5px 2px 1px 2px;
+	margin: 5px 0 0 0;
+}
+.nav-bar .loni:hover {
+	border: solid 2px;
+	border-width: 0 0 2px 0;
 }
